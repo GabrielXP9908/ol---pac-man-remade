@@ -106,7 +106,7 @@ The game was revolutionary for its time because of its **ghost AI** — each gho
 
 ## 🧠 Ghost AI & Pathfinding
 
-All ghost AI is **implemented from scratch** — no NavMesh, no built-in Godot pathfinding. Each ghost uses a custom **tile-based grid traversal** system with BFS-style route calculation.
+All ghost AI is implemented using Godots built-in NavMesh system.
 
 ### The Three Phases
 
@@ -117,20 +117,20 @@ Each ghost retreats to a **fixed home corner** of the maze and loops there indef
 
 | Ghost | Scatter Target |
 |---|---|
-| 🔴 Blinky | Top-right corner |
-| 🩷 Pinky | Top-left corner |
-| 🩵 Inky | Bottom-right corner |
-| 🟠 Clyde | Bottom-left corner |
+| Blinky | Top-right corner |
+| Pinky | Top-left corner |
+| Inky | Bottom-right corner |
+| Clyde | Bottom-left corner |
 
 #### 🔴 Chase Phase
 Each ghost uses a **unique targeting algorithm** to hunt Pac-Man. This is what gives them their distinct personalities:
 
 | Ghost | Nickname | Chase Behaviour |
 |---|---|---|
-| 🔴 **Blinky** | Shadow | Directly targets Pac-Man's **current tile** — relentless pursuer |
-| 🩷 **Pinky** | Speedy | Targets **4 tiles ahead** of Pac-Man's movement direction — tries to cut him off |
-| 🩵 **Inky** | Bashful | Uses a **vector calculation** involving both Pac-Man's position and Blinky's position — unpredictable |
-| 🟠 **Clyde** | Pokey | Chases when **far** from Pac-Man, switches to Scatter when **closer than 8 tiles** — erratic behaviour near Pac-Man |
+| Blinky | Shadow | Directly targets Pac-Man's **current tile** — relentless pursuer |
+| Pinky | Speedy | Targets **4 tiles ahead** of Pac-Man's movement direction — tries to cut him off |
+| Inky | Bashful | Uses a **vector calculation** involving both Pac-Man's position and Blinky's position — unpredictable |
+| Clyde | Pokey | Chases when **far** from Pac-Man, switches to Scatter when **closer than 8 tiles** — erratic behaviour near Pac-Man |
 
 #### 😨 Frightened Phase
 Triggered when Pac-Man eats a **Power Pellet**. All ghosts:
@@ -156,7 +156,6 @@ The game is built around a clean **Autoload (singleton) system** with centralise
 | `GameManager` | `game_manager.gd` | Score, highscore, lives, level, coin counter, game signals |
 | `GameStateManager` | `game_state_manager.gd` | Scene switching via state ID |
 | `Leaderboard` | `SupabaseLeaderboard.gd` | Supabase connection, player auth, score submission |
-| `DevExitGame` | `DEV__exit_game.gd` | Dev shortcuts (exit game, force lives to 0) |
 
 ### Gamestates
 
@@ -179,12 +178,14 @@ level.tscn
            └─→ GameStateManager.updategamestate(0)     [back to Title Screen]
 ```
 
+Now looking back at it I did everything wrong with the Auth but okay...
+
 ### Project Structure
 
 ```
 ol---pac-man-remade/
 ├── scenes/
-│   ├── title_screen.tscn          ← Main Menu with animated Pac-Man
+│   ├── title_screen.tscn          ← Main Menu
 │   ├── Leaderboard.tscn           ← Register & Login Screen
 │   ├── level.tscn                 ← Active Game (TileMap, dots, ghosts, UI)
 │   ├── globals.tscn               ← Autoload container
@@ -220,14 +221,14 @@ ol---pac-man-remade/
 ├── exports/
 │   ├── OL - PacMan Remade.exe     ← Windows build
 │   └── OL - PacMan Remade.html    ← Web build
-└── OL - Bilder & Vids/            ← Screenshots & recordings
+└── OL - Bilder & Vids/            ← Screenshots & recordings (bc it was a school project)
 ```
 
 ---
 
 ## 🏆 Online Leaderboard System
 
-Built on **Supabase (PostgreSQL)** with a fully custom player authentication system — no third-party auth library, no Supabase Auth.
+Built on **Supabase (PostgreSQL)** with a fully custom player authentication system — no third-party auth library, no Supabase Auth :(.
 
 ### Player Accounts (Arcade Style)
 
@@ -290,14 +291,14 @@ leaderboard_top10          ← refreshed snapshot every 15 seconds
 
 <div align="center">
 
-| | Technology | Usage |
-|---|---|---|
-| 🎮 | **Godot 4.6.1** | Game engine |
-| 📝 | **GDScript** | 100% of game logic |
-| 🖥️ | **OpenGL 3.3 Compatibility** | Renderer |
-| 🗄️ | **Supabase** | PostgreSQL database + REST API |
-| ⏰ | **pg_cron** | Scheduled cleanup & snapshot jobs |
-| 🔀 | **GitHub** | Version control |
+| Technology | Usage |
+|---|---|
+| **Godot 4.6.1** | Game engine |
+| **GDScript** | 100% of game logic |
+| **OpenGL 3.3 Compatibility** | Renderer |
+| **Supabase** | PostgreSQL database + REST API |
+| **pg_cron** | Scheduled cleanup & snapshot jobs |
+| **GitHub** | Version control |
 
 </div>
 
